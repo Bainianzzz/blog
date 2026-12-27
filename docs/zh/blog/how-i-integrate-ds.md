@@ -1,10 +1,9 @@
 ---
-title: 将 deepseek 全家桶应用能力接入 Pi
+title: 将 DeepSeek 全家桶应用能力接入 Pi
 date: "2026-11-13"
-category: agent 学习之路
 ---
 
-# 标题：将 deepseek 全家桶应用能力接入 Pi
+# 将 DeepSeek 全家桶应用能力接入 Pi
 
 > 配图截自我为这篇文章做的介绍视频（约 2 分半，Remotion 制作）。
 

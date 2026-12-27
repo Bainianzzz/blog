@@ -1,0 +1,40 @@
+:root {
+  color-scheme: light;
+
+  --color-bg: #ffffff;
+  --color-bg-soft: #f7f8fa;
+  --color-heading: #22252b;
+  --color-text: #374151;
+  --color-muted: #667181;
+  --color-border: #e8ebf0;
+  --color-primary: #235fff;
+  --color-primary-hover: #1748d6;
+  --color-primary-soft: #edf3ff;
+
+  /* VitePress also uses these for Markdown, code blocks and links. */
+  --vp-c-bg: var(--color-bg);
+  --vp-c-bg-alt: var(--color-bg-soft);
+  --vp-c-bg-soft: var(--color-bg-soft);
+  --vp-c-text-1: var(--color-text);
+  --vp-c-text-2: var(--color-muted);
+  --vp-c-text-3: var(--color-muted);
+  --vp-c-divider: var(--color-border);
+  --vp-c-border: var(--color-border);
+  --vp-c-brand-1: var(--color-primary);
+  --vp-c-brand-2: var(--color-primary-hover);
+  --vp-c-brand-3: var(--color-primary);
+  --vp-c-brand-soft: var(--color-primary-soft);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --color-bg: #11151d;
+  --color-bg-soft: #1c2330;
+  --color-heading: #f0f3fa;
+  --color-text: #d1d9e6;
+  --color-muted: #a2afc3;
+  --color-border: #303a4b;
+  --color-primary: #82aaff;
+  --color-primary-hover: #adc8ff;
+  --color-primary-soft: #253b64;
+}

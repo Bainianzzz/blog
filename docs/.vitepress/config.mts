@@ -1,7 +1,14 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vitepress'
 import tailwindcss from '@tailwindcss/vite'
 
-// https://vitepress.dev/reference/site-config
+// A standalone favicon cannot inherit the page's CSS variables.
+const tokens = readFileSync(new URL('./theme/tokens.css', import.meta.url), 'utf8')
+const primary = tokens.match(/--color-primary:\s*(#[\da-f]{6});/i)?.[1]
+if (!primary) throw new Error('Expected a six-digit --color-primary in tokens.css')
+const icon = readFileSync(new URL('../public/star.svg', import.meta.url), 'utf8')
+  .replace('<path ', '<path fill="' + primary + '" ')
+
 export default defineConfig({
   // docs/zh/** 挂到根路由，URL 里不出现 /zh/
   rewrites: (id: string) => id.replace(/^zh\//, ""),
@@ -16,52 +23,12 @@ export default defineConfig({
     },
   },
 
+  base: process.env.PAGES_BASE || '/',
+  outDir: '../dist',
+  appearance: true,
+  head: [['link', { rel: 'icon', href: 'data:image/svg+xml,' + encodeURIComponent(icon) }]],
   locales: {
-    root: {
-      label: "简体中文",
-      lang: "zh-CN",
-      title: "Bainianzzz 的博客",
-      description:
-        "Bainianzzz 的技术博客，分享学习笔记、思考，以及日常生活的记录",
-      themeConfig: {
-        siteTitle: false,
-        logo: { src: "/assets/avatar.png", alt: "Bainianzzz" },
-        nav: [
-          { text: "博客", link: "/blog/" },
-          { text: "合集", link: "/", activeMatch: "^/$|^/collections/" },
-          { text: "关于我", link: "/about/" },
-        ],
-      },
-    },
-    en: {
-      label: "English",
-      lang: "en",
-      title: "Bainianzzz's Blog",
-      description:
-        "Bainianzzz's tech blog, sharing study notes, thoughts, and everyday life.",
-      themeConfig: {
-        siteTitle: false,
-        logo: { src: "/assets/avatar.png", alt: "Bainianzzz" },
-        nav: [
-          { text: "Blog", link: "/en/blog/" },
-          { text: "Collections", link: "/en/", activeMatch: "^/en/$|^/en/collections/" },
-          { text: "About", link: "/en/about/" },
-        ],
-      },
-    },
-  },
-  themeConfig: {
-    // https://vitepress.dev/reference/default-theme-config
-    // sidebar: [
-    //   {
-    //     text: "Examples",
-    //     items: [
-    //       { text: "Markdown Examples", link: "/markdown-examples" },
-    //       { text: "Runtime API Examples", link: "/api-examples" },
-    //     ],
-    //   },
-    // ],
-
-    socialLinks: [{ icon: "github", link: "http://github.com/Bainianzzz" }],
+    root: { label: '中文', lang: 'zh-CN', title: 'Bainianzzz', description: 'Qiyang Zhou 的 AI 与 Web 开发笔记' },
+    en: { label: 'English', lang: 'en', title: 'Bainianzzz', description: 'Notes on AI and web development by Qiyang Zhou' },
   },
 })

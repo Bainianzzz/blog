@@ -2,13 +2,19 @@
   "type": "module",
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
+    "postcss-html": "^2.0.1",
+    "stylelint": "^16.26.1",
+    "stylelint-declaration-strict-value": "^1.13.0",
     "tailwindcss": "^4.3.3",
     "vitepress": "2.0.0-alpha.20",
     "vue": "^3.5.43"
   },
   "scripts": {
     "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:build": "pnpm build",
+    "docs:preview": "vitepress preview docs",
+    "build": "pnpm lint:styles && vitepress build docs",
+    "dev": "vitepress dev docs",
+    "lint:styles": "stylelint \"docs/.vitepress/{theme,components}/**/*.{css,vue}\" && node scripts/check-palette.mjs"
   }
 }
