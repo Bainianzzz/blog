@@ -10,8 +10,22 @@ const icon = readFileSync(new URL('../public/star.svg', import.meta.url), 'utf8'
   .replace('<path ', '<path fill="' + primary + '" ')
 
 export default defineConfig({
-  // docs/zh/** 挂到根路由，URL 里不出现 /zh/
+  // 中文页面挂到根路由，文章由 docs/blog 直接提供。
   rewrites: (id: string) => id.replace(/^zh\//, ""),
+
+  markdown: {
+    config(md) {
+      const fence = md.renderer.rules.fence!
+      md.renderer.rules.fence = (tokens, index, ...args) => {
+        const token = tokens[index]
+        if (token.info.trim().split(/\s+/)[0] !== 'mermaid') {
+          return fence(tokens, index, ...args)
+        }
+        const source = md.utils.escapeHtml(JSON.stringify(token.content))
+        return `<MermaidDiagram :source="${source}" />\n`
+      }
+    },
+  },
 
   vite: {
     plugins: [tailwindcss()],

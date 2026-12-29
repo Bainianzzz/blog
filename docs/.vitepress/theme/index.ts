@@ -1,6 +1,7 @@
 // https://vitepress.dev/guide/custom-theme
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
+import MermaidDiagram from "@/components/MermaidDiagram.vue"
 import PostList from "@/components/PostList.vue"
 import "@/theme/style.css"
 
@@ -10,7 +11,7 @@ export default {
   Layout,
   extends: DefaultTheme,
   enhanceApp({ app }) {
-    // 全局注册，md 里直接写 <PostList prefix="/blog/" />
+    app.component("MermaidDiagram", MermaidDiagram)
     app.component("PostList", PostList)
   },
 } satisfies Theme
