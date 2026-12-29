@@ -19,6 +19,11 @@ onMounted(() => {
         startOnLoad: false,
         suppressErrorRendering: true,
         theme: dark ? 'dark' : 'default',
+        themeVariables: dark ? {} : {
+          actorBorder: 'var(--color-primary)',
+          actorLineColor: 'var(--color-primary)',
+          actorBkg: 'var(--color-primary-soft)',
+        },
         sequence: { useMaxWidth: false },
       })
       const result = await mermaid.render(id, source)
