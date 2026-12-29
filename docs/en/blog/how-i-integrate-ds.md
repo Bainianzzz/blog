@@ -1,5 +1,6 @@
 ---
 title: Wiring the DeepSeek App Suite Into Pi
+tags: [DeepSeek, Pi]
 date: "2026-11-13"
 ---
 

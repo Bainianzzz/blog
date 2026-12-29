@@ -1,6 +1,7 @@
 ---
 title: Understanding Cross-Origin Requests
 description: CORS and cross-origin setups, explained in details
+tags: [CORS]
 date: "2026-07-21"
 ---
 

@@ -4,6 +4,7 @@ export interface Post {
   title: string
   url: string
   date: string
+  tags: string[]
 }
 
 declare const data: Post[]
@@ -21,6 +22,7 @@ export default createContentLoader(
         .map(({ url, frontmatter }) => ({
           title: frontmatter.title ?? url,
           url,
+          tags: [frontmatter.tags ?? frontmatter.tag].flat().filter(Boolean).map(String),
           date: toDateString(frontmatter.date),
         }))
         .sort((a, b) => b.date.localeCompare(a.date))
