@@ -1,6 +1,5 @@
 ---
 title: 将 DeepSeek 全家桶应用能力接入 Pi
-tags: [DeepSeek, Pi]
 date: "2026-11-13"
 ---
 

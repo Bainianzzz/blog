@@ -1,7 +1,6 @@
 ---
 title: 这一次我要彻底弄懂跨域
 description: 一次讲清 CORS 与跨域方案
-tags: [CORS]
 date: "2026-07-21"
 ---
 

@@ -17,13 +17,7 @@ const list = computed(() =>
 <template>
   <ul class="posts">
     <li v-for="post in list" :key="post.url">
-      <a :href="withBase(post.url)">
-        <span class="post-title">
-          {{ post.title }}
-          <span v-for="tag in post.tags" :key="tag" class="post-tag">{{ tag }}</span>
-        </span>
-        <time :datetime="post.date">{{post.date.replaceAll('-', '.')}}</time>
-      </a>
+      <a :href="withBase(post.url)">{{post.title}}<time :datetime="post.date">{{post.date.replaceAll('-', '.')}}</time></a>
     </li>
   </ul>
 </template>
