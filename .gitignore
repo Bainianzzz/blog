@@ -5,6 +5,13 @@ node_modules
 .pi/
 
 .agents
+!/.agents/
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/ruanyifeng-blog/
+.agents/skills/ruanyifeng-blog/*
+!.agents/skills/ruanyifeng-blog/SKILL.md
 skills-lock.json
 dist/
 
