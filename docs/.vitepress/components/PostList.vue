@@ -1,13 +1,21 @@
 <script setup lang="ts">
-import { withBase } from 'vitepress'
+import { computed } from 'vue'
+import { useData, withBase } from 'vitepress'
 import { data as posts } from '@/theme/posts.data'
 
-defineProps<{ limit?: number }>()
+const props = withDefaults(defineProps<{ limit?: number; section?: 'blog' | 'notes' }>(), {
+  section: 'blog',
+})
+const { localeIndex } = useData()
+const entries = computed(() => posts
+  .filter(post => post.url.startsWith(`/${props.section}/`))
+  .slice(0, props.limit))
 </script>
 
 <template>
-  <ul class="posts">
-    <li v-for="post in posts.slice(0, limit)" :key="post.url">
+  <p v-if="!entries.length">{{ localeIndex === 'en' ? 'No posts yet.' : '暂无文章。' }}</p>
+  <ul v-else class="posts">
+    <li v-for="post in entries" :key="post.url">
       <a :href="withBase(post.url)">
         <span class="post-title" :lang="post.lang">
           <span class="post-lang">{{ post.lang.startsWith('en') ? 'English' : '中文' }}</span>

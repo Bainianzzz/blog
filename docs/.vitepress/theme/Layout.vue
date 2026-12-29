@@ -6,10 +6,12 @@ const {localeIndex,page,frontmatter,isDark}=useData()
 const en=computed(()=>localeIndex.value==='en')
 const base=computed(()=>en.value?'/en':'')
 const path=computed(()=>page.value.relativePath.replace(/^(en|zh)\//,'').replace(/index\.md$/,'').replace(/\.md$/,'.html'))
-const showStars=computed(()=>frontmatter.value.layout==='stars'||path.value==='blog/')
-const alternate=computed(()=>(en.value?'':'/en')+(path.value.startsWith('blog/')?'/blog/':'/'))
+const section=computed(()=>['blog/','notes/'].find(prefix=>path.value.startsWith(prefix))??'')
+const showStars=computed(()=>frontmatter.value.layout==='stars'||path.value===section.value)
+const alternate=computed(()=>(en.value?'':'/en')+'/'+section.value)
 const nav=computed(()=>[
   ['',en.value?'Home':'首页'],['blog/',en.value?'Blog':'博客'],
+  ['notes/',en.value?'Notes':'随笔'],
 ])
 </script>
 <template>

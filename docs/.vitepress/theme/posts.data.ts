@@ -11,7 +11,7 @@ declare const data: Post[]
 export { data }
 
 export default createContentLoader(
-  'blog/*.md',
+  ['blog/*.md', 'notes/*.md'],
   {
     transform(raw): Post[] {
       return raw
