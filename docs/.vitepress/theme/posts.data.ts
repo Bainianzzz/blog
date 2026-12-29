@@ -4,24 +4,22 @@ export interface Post {
   title: string
   url: string
   date: string
+  lang: string
 }
 
 declare const data: Post[]
 export { data }
 
-// 一次扫完中英文两站的博客文章，各索引页用 <PostList prefix="…" /> 取自己那批
-// https://vitepress.dev/guide/data-loading#usage-example-blog-index
 export default createContentLoader(
-  ['zh/blog/*.md', 'en/blog/*.md'],
+  'blog/*.md',
   {
     transform(raw): Post[] {
       return raw
-        // 目录索引页（url 以 / 结尾）不算文章
-        .filter(({ url }) => !url.endsWith('/'))
         .map(({ url, frontmatter }) => ({
           title: frontmatter.title ?? url,
           url,
           date: toDateString(frontmatter.date),
+          lang: frontmatter.lang ?? 'zh-CN',
         }))
         .sort((a, b) => b.date.localeCompare(a.date))
     },

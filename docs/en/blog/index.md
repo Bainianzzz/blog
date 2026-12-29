@@ -5,4 +5,4 @@ hero:
   name: Blog
 ---
 
-<PostList prefix="/en/blog/" />
+<PostList />

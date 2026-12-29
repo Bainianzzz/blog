@@ -2,17 +2,11 @@
 import {computed} from 'vue'
 import {useData,withBase} from 'vitepress'
 import Sky from '@/components/Sky.vue'
-import {data as posts} from '@/theme/posts.data'
-const {lang,page,frontmatter,isDark}=useData()
-const en=computed(()=>lang.value==='en')
+const {localeIndex,page,frontmatter,isDark}=useData()
+const en=computed(()=>localeIndex.value==='en')
 const base=computed(()=>en.value?'/en':'')
 const path=computed(()=>page.value.relativePath.replace(/^(en|zh)\//,'').replace(/index\.md$/,'').replace(/\.md$/,'.html'))
-const alternate=computed(()=>{
-  const p=path.value
-  const next=(en.value?'':'/en')+'/'
-  if(p.startsWith('blog/') && !posts.some(post=>post.url===next+p)) return next+'blog/'
-  return next+p
-})
+const alternate=computed(()=>(en.value?'':'/en')+(path.value.startsWith('blog/')?'/blog/':'/'))
 const nav=computed(()=>[
   ['',en.value?'Home':'首页'],['blog/',en.value?'Posts':'文章'],
 ])
@@ -41,7 +35,7 @@ const nav=computed(()=>[
       </div>
     </section>
     <div class="heading"><h2>{{en?'Recent writing':'最近写的'}}</h2><a :href="withBase(base+'/blog/')">{{en?'All posts':'全部文章'}}</a></div>
-    <PostList :prefix="base+'/blog/'" :limit="5"/>
+    <PostList :limit="5"/>
   </main>
   <main v-else class="inside">
     <h1 v-if="frontmatter.hero">{{frontmatter.hero.name}}</h1>
