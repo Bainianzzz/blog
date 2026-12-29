@@ -3,12 +3,12 @@ import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { data as posts } from '@/theme/posts.data'
 
-const props = withDefaults(defineProps<{ limit?: number; section?: 'blog' | 'notes' }>(), {
+const props = withDefaults(defineProps<{ limit?: number; section?: 'all' | 'blog' | 'notes' }>(), {
   section: 'blog',
 })
 const { localeIndex } = useData()
 const entries = computed(() => posts
-  .filter(post => post.url.startsWith(`/${props.section}/`))
+  .filter(post => props.section === 'all' || post.url.startsWith(`/${props.section}/`))
   .slice(0, props.limit))
 </script>
 

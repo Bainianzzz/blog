@@ -38,7 +38,7 @@ const nav=computed(()=>[
       </div>
     </section>
     <div class="heading"><h2>{{en?'Recent writing':'最近写的'}}</h2><a :href="withBase(base+'/blog/')">{{en?'All posts':'全部文章'}}</a></div>
-    <PostList :limit="5"/>
+    <PostList section="all" :limit="5"/>
   </main>
   <main v-else class="inside">
     <h1 v-if="frontmatter.hero">{{frontmatter.hero.name}}</h1>
