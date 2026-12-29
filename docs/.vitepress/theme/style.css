@@ -6,11 +6,11 @@
 .shell :is(h1,h2,h3,h4,h5,h6),.posts a{color:var(--color-heading)}
 .shell a:hover{color:var(--color-primary-hover)}
 ::selection{background:var(--color-primary-soft);color:var(--color-heading)}
-.shell.home{isolation:isolate}
+.shell.has-stars{isolation:isolate}
 .shell{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;max-width:1016px;padding:0 44px;margin:auto;font:1rem/1.75 system-ui,sans-serif}
 .shell a{transition:color .2s}
-.hero span,.shell footer span,.heading a,.shell [aria-current]{color:var(--vp-c-brand-1)}
-.top nav,.heading,.posts a,.hero,.shell footer{display:flex;align-items:center;justify-content:space-between}
+.hero span,.heading a,.shell [aria-current]{color:var(--vp-c-brand-1)}
+.top nav,.heading,.posts a,.hero{display:flex;align-items:center;justify-content:space-between}
 .top{display:flex;justify-content:space-between;min-height:64px;padding:14px 0}
 .github{display:flex;align-items:center;width:40px;color:var(--color-heading)}
 .top nav{--nav-gap:16px;color:var(--color-muted);font-size:.94rem;gap:var(--nav-gap)}
