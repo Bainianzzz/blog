@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import {computed} from 'vue'
+import {computed,ref,watch} from 'vue'
 import {useData,withBase} from 'vitepress'
 import Sky from '@/components/Sky.vue'
 const {localeIndex,page,frontmatter,isDark}=useData()
+const selected = ref(-1)
+watch(() => page.value.relativePath, () => { selected.value = -1 })
 const en=computed(()=>localeIndex.value==='en')
 const base=computed(()=>en.value?'/en':'')
 const path=computed(()=>page.value.relativePath.replace(/^(en|zh)\//,'').replace(/index\.md$/,'').replace(/\.md$/,'.html'))
@@ -31,14 +33,14 @@ const nav=computed(()=>[
   <main v-if="page.isNotFound"><h1>404</h1><a :href="withBase(base+'/')">{{en?'Home':'返回首页'}}</a></main>
   <main v-else-if="frontmatter.layout==='stars'">
     <section class="hero">
-      <Sky/>
+      <Sky v-model:selected="selected"/>
       <div class="copy">
         <h1>{{en?'Hi, I’m Qiyang Zhou':'你好，我是 Qiyang Zhou'}}<span>.</span></h1>
         <Content />
       </div>
     </section>
     <div class="heading"><h2>{{en?'Recent writing':'最近写的'}}</h2><a :href="withBase(base+'/blog/')">{{en?'All posts':'全部文章'}}</a></div>
-    <PostList section="all" :limit="5"/>
+    <PostList v-model:selected="selected" section="all" :limit="5"/>
   </main>
   <main v-else class="inside">
     <h1 v-if="frontmatter.hero">{{frontmatter.hero.name}}</h1>

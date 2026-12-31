@@ -1,4 +1,11 @@
 <script setup lang="ts">
+import { useData, withBase } from 'vitepress'
+import { data as posts } from '@/theme/posts.data'
+
+const { localeIndex } = useData()
+const selected = defineModel<number>('selected', { default: -1 })
+const recent = posts.slice(0, 5)
+
 // Seeded coordinates keep the sky identical across static rendering and hydration.
 defineProps<{ background?: boolean }>()
 let seed=1834474051
@@ -8,7 +15,22 @@ const constellations=[
   [[181,211],[246,168],[303,186],[335,123],[387,99],[365,49]],
   [[303,186],[349,228],[405,195]]
 ]
-const sparks=[...constellations.flat(),[118,51],[80,216],[263,243],[416,143],[291,99]]
+const points = [...new Set(constellations.flat().map(p => p.join(',')))]
+// Keep the five linked stars spread across both constellations.
+const linked = ['45,164','387,99','276,38','181,211','303,186']
+const magnitudes = [2.85,3.05,3.58,3.69,3.77,4.08,4.12,4.13,4.27,4.49,4.51,4.72,4.77,4.82,4.49,4.51,4.72,4.77,4.82]
+const stars = [...linked, ...points.filter(p => !linked.includes(p)),
+  '118,51','80,216','263,243','416,143','291,99'].map((point, i) => {
+  const bright = i < linked.length
+  const mag = magnitudes[i]
+  const flux = 10 ** (-.4 * (mag - magnitudes[0]))
+  return {
+    point, bright,
+    radius: 5 * flux ** .55,
+    duration: bright ? 2.1 + (mag - 2.85) : 7 + (mag - 4) * 3,
+  }
+})
+
 const layers = [463, 517, 571].map(size => ({
   size,
   stars: Array.from({ length: 32 }, () => ({
@@ -33,13 +55,19 @@ const layers = [463, 517, 571].map(size => ({
   <rect x="-16" y="-16" width="110%" height="110%" fill="url(#dust-571)"/>
 </svg>
 <div v-else class="sky">
-  <svg viewBox="0 0 440 276" aria-hidden="true">
-    <defs><radialGradient id="halo"><stop stop-opacity=".24"/><stop offset="1" stop-opacity="0"/></radialGradient></defs>
-    <polyline v-for="(line,i) in constellations" :key="'l'+i" :points="line.map(p=>p.join(',')).join(' ')" fill="none" stroke-opacity=".26" stroke-width=".85" stroke-dasharray="3 4"/>
-    <g v-for="([x,y],i) in sparks" :key="'s'+i" :transform="'translate('+x+' '+y+')'">
-      <g class="spark" :style="{animationDelay: -(i*2.17%7)+'s',animationDuration: (5+i%4*.8)+'s'}">
-        <circle r="16" fill="url(#halo)"/>
-        <circle :r="[4,2,3][i%3]"/>
+  <svg viewBox="0 0 440 276" role="group" :aria-label="localeIndex === 'en' ? 'Constellations' : '星座'">
+    <defs><radialGradient id="halo"><stop stop-opacity=".32"/><stop offset="1" stop-opacity="0"/></radialGradient></defs>
+    <polyline v-for="(line,i) in constellations" :key="i" :points="line.join(' ')" fill="none" stroke-opacity=".26" stroke-width=".85" stroke-dasharray="3 4"/>
+    <g v-for="({point,radius,bright,duration},i) in stars" :key="point" :transform="'translate('+point+')'">
+      <a v-if="bright && recent.length" :href="withBase(recent[i % recent.length].url)"
+        :aria-label="recent[i % recent.length].title"
+        @pointerenter="selected = i" @pointerleave="selected = -1"
+        @focus="selected = i" @blur="selected = -1">
+        <circle class="target" r="13"/>
+      </a>
+      <g class="spark" :class="{bright, chosen: selected === i}" :style="{animationDelay: -i*.73+'s', animationDuration: duration+'s'}">
+        <circle :r="radius * (bright ? 4.6 : 3)" fill="url(#halo)"/>
+        <circle :r="radius"/>
       </g>
     </g>
   </svg>
@@ -57,8 +85,14 @@ stop{stop-color:var(--color-primary)}
 .spark{fill:var(--color-primary)}
 .sky{width:48%;order:2}
 .sky>svg{width:100%;display:block}
-.spark{animation:shine 6s ease-in-out infinite}
-@keyframes shine{0%,65%,100%{opacity:.38;transform:scale(.62)}30%{opacity:1;transform:scale(1.18)}}
+.sky a:focus{outline:none}
+.target{fill:transparent;cursor:pointer}
+.spark{pointer-events:none;animation:shimmer ease-in-out infinite}
+.bright{animation-name:breathe}
+.sky a:focus-visible + .spark,.spark.chosen{animation:none;transform:scale(1.48)}
+:is(.sky a:focus-visible + .spark,.spark.chosen) circle:first-child{opacity:.65}
+@keyframes shimmer{0%,100%{opacity:.42}50%{opacity:.68}}
+@keyframes breathe{0%,100%{opacity:.62;transform:scale(.85)}50%{opacity:1;transform:scale(1.28)}}
 @media(prefers-reduced-motion:reduce){.starfield rect,.spark{animation:none}}
 @media(max-width:740px){.sky{width:min(100%,340px);order:0;align-self:center}}
 </style>
