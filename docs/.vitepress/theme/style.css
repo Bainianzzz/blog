@@ -36,7 +36,7 @@ html{scrollbar-gutter:stable}
 .posts{padding:0;list-style:none}
 .post-title{display:flex;align-items:center;gap:12px}
 .post-lang{flex:none;padding:2px 7px;border-radius:5px;color:var(--color-muted);background:var(--color-bg-soft);font-size:.78rem;line-height:1.5}
-.posts a{border-top:1px solid var(--color-border);padding:23px 0;gap:16px;font-size:1.14rem;font-weight:500}
+.posts a{border-top:1px solid var(--color-border);padding:23px 12px;gap:16px;font-size:1.14rem;font-weight:500}
 .posts time{font: .9rem ui-monospace,monospace;color:var(--color-muted)}
 .shell footer{margin-top:auto;padding:14px 0;border-top:1px solid var(--color-border);color:var(--color-muted);font-size:.875rem}
 .shell>main{padding-bottom:40px;min-width:0}
@@ -51,6 +51,6 @@ html{scrollbar-gutter:stable}
 .hero{flex-direction:column;align-items:start;padding:0 0 52px}
 .copy{width:100%}
 .copy p{font-size:1rem;margin-top:14px}
-.posts a{align-items:start;flex-direction:column;gap:6px;padding:18px 0}
+.posts a{align-items:start;flex-direction:column;gap:6px;padding:18px 12px}
 .shell footer{padding:10px 0}
 }

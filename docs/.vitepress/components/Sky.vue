@@ -10,41 +10,26 @@ const recent = posts.slice(0, 5)
 defineProps<{ background?: boolean }>()
 let seed=1834474051
 function random(){seed=seed*16807%2147483647;return seed/2147483647}
-// Capricornus: J2000 RA and declination (degrees), apparent V magnitude.
-// https://en.wikipedia.org/wiki/List_of_stars_in_Capricornus
-const catalogue: [string, number, number, number][] = [
-  ['δ', 326.760, -16.127, 2.85],
-  ['β¹', 305.253, -14.781, 3.05],
-  ['α²', 304.513, -12.545, 3.58],
-  ['γ', 325.022, -16.662, 3.69],
-  ['ζ', 321.667, -22.411, 3.77],
-  ['θ', 316.487, -17.233, 4.08],
-  ['ω', 312.955, -26.919, 4.12],
-  ['ψ', 311.524, -25.271, 4.13],
-  ['ι', 320.562, -16.835, 4.27],
-  ['24', 316.782, -25.006, 4.49],
-  ['ε', 324.270, -19.466, 4.51],
-  ['κ', 325.664, -18.866, 4.72],
-  ['ρ', 307.215, -17.814, 4.77],
-  ['η', 316.101, -19.855, 4.82],
+const constellations=[
+  [[45,164],[107,118],[155,130],[202,68],[240,92],[276,38]],
+  [[181,211],[246,168],[303,186],[335,123],[387,99],[365,49]],
+  [[303,186],[349,228],[405,195]]
 ]
-const stars = catalogue.sort((a,b) => a[3] - b[3]).map(([name, ra, dec, mag], i) => {
-  // North up, east left. Compress the range of flux for small screens.
-  const bright = i < 5
-  const flux = 10 ** (-.4 * (mag - catalogue[0][3]))
+const points = [...new Set(constellations.flat().map(p => p.join(',')))]
+// Keep the five linked stars spread across both constellations.
+const linked = ['45,164','387,99','276,38','181,211','303,186']
+const magnitudes = [2.85,3.05,3.58,3.69,3.77,4.08,4.12,4.13,4.27,4.49,4.51,4.72,4.77,4.82,4.49,4.51,4.72,4.77,4.82]
+const stars = [...linked, ...points.filter(p => !linked.includes(p)),
+  '118,51','80,216','263,243','416,143','291,99'].map((point, i) => {
+  const bright = i < linked.length
+  const mag = magnitudes[i]
+  const flux = 10 ** (-.4 * (mag - magnitudes[0]))
   return {
-    name, bright,
-    x: 220 + (315.64 - ra) * 17 * Math.cos(19.73 * Math.PI / 180),
-    y: 148 - (dec + 19.73) * 17,
+    point, bright,
     radius: 5 * flux ** .55,
     duration: bright ? 2.1 + (mag - 2.85) : 7 + (mag - 4) * 3,
   }
 })
-// D3-Celestial outline, using the brighter component of the α pair.
-const outline = 'α² β¹ ρ ψ ω ζ δ γ ι θ'.split(' ').map(name => {
-  const star = stars.find(s => s.name === name)!
-  return [star.x, star.y].join(',')
-}).join(' ')
 
 const layers = [463, 517, 571].map(size => ({
   size,
@@ -70,12 +55,12 @@ const layers = [463, 517, 571].map(size => ({
   <rect x="-16" y="-16" width="110%" height="110%" fill="url(#dust-571)"/>
 </svg>
 <div v-else class="sky">
-  <svg viewBox="0 0 440 296" role="group" :aria-label="localeIndex === 'en' ? 'Capricornus' : '摩羯座'">
+  <svg viewBox="0 0 440 276" role="group" :aria-label="localeIndex === 'en' ? 'Constellations' : '星座'">
     <defs><radialGradient id="halo"><stop stop-opacity=".32"/><stop offset="1" stop-opacity="0"/></radialGradient></defs>
-    <polygon :points="outline" fill="none" stroke-opacity=".26" stroke-width=".85" stroke-dasharray="3 4"/>
-    <g v-for="({name,x,y,radius,bright,duration},i) in stars" :key="name" :transform="'translate('+x+' '+y+')'">
+    <polyline v-for="(line,i) in constellations" :key="i" :points="line.join(' ')" fill="none" stroke-opacity=".26" stroke-width=".85" stroke-dasharray="3 4"/>
+    <g v-for="({point,radius,bright,duration},i) in stars" :key="point" :transform="'translate('+point+')'">
       <a v-if="bright && recent.length" :href="withBase(recent[i % recent.length].url)"
-        :aria-label="name + ' Cap · ' + recent[i % recent.length].title"
+        :aria-label="recent[i % recent.length].title"
         @pointerenter="selected = i" @pointerleave="selected = -1"
         @focus="selected = i" @blur="selected = -1">
         <circle class="target" r="13"/>
@@ -95,7 +80,7 @@ const layers = [463, 517, 571].map(size => ({
 .starfield rect:nth-of-type(3){animation-duration:21s;animation-delay:-14s;--dx:4px;--dy:10px}
 @keyframes drift{0%,100%{transform:translate(0,0)}33%{transform:translate(var(--dx,7px),var(--dy,-6px))}67%{transform:translate(var(--dy,-6px),calc(-1 * var(--dx,7px)))}}
 .dust{fill:var(--color-muted)}
-polygon{stroke:var(--color-primary)}
+polyline{stroke:var(--color-primary)}
 stop{stop-color:var(--color-primary)}
 .spark{fill:var(--color-primary)}
 .sky{width:48%;order:2}
