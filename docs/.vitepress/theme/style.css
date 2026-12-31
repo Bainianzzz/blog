@@ -3,6 +3,7 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "./tokens.css";
 
+html{scrollbar-gutter:stable}
 .shell :is(h1,h2,h3,h4,h5,h6),.posts a{color:var(--color-heading)}
 .shell a:hover{color:var(--color-primary-hover)}
 ::selection{background:var(--color-primary-soft);color:var(--color-heading)}
@@ -39,11 +40,7 @@
 .posts time{font: .9rem ui-monospace,monospace;color:var(--color-muted)}
 .shell footer{margin-top:auto;padding:14px 0;border-top:1px solid var(--color-border);color:var(--color-muted);font-size:.875rem}
 .shell>main{padding-bottom:40px;min-width:0}
-.inside{width:100%;max-width:760px;margin:48px auto 0}
-@media(min-width:741px){
-.shell:has(>.inside>.vp-doc){max-width:75%;padding-inline:0}
-.inside:has(>.vp-doc){max-width:none}
-}
+.inside{width:100%;margin:48px auto 0}
 .inside>h1{margin-bottom:38px}
 .inside .vp-doc{--vp-code-color:var(--color-text);line-height:1.9;overflow-wrap:anywhere}
 .inside .vp-doc p{line-height:1.9}
